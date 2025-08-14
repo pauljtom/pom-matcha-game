@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-0: #e7f0ff;
+  --bg-1: #cfe2ff;
+  --ink: #2b2d42;
+  --panel: rgba(255, 255, 255, 0.8);
+  --panel-ink: #222;
+  --accent: #68b44a;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg-0), var(--bg-1));
+  overflow: hidden;
+}
+
+#game {
+  display: block;
+  width: min(100vw, 960px);
+  height: auto;
+  margin: 0 auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  outline: 2px solid rgba(0,0,0,0.08);
+  background: transparent;
+}
+
+#hud {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+#hud #counter {
+  font-weight: 700;
+}
+
+#hud #power {
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+#hud #instructions {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+#win.hidden {
+  display: none;
+}
+
+#win {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,0.25);
+}
+
+#win .panel {
+  background: white;
+  color: var(--panel-ink);
+  padding: 24px 28px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+#win .panel h1 {
+  margin: 0 0 12px 0;
+  font-size: 22px;
+}
+
+#win .panel button {
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+}
+
+#controls {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+
+#controls button {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid rgba(0,0,0,0.5);
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  font-size: 22px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #controls {
+    display: none;
+  }
+}
+
+
